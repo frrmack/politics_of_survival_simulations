@@ -1,12 +1,19 @@
-**Politics of Survival Simulations**
+# Politics of Survival: simulations
 
-Politics of Survival is a board game designed by Irmak Sirer.
+Politics of Survival is a two-player card game designed by Irmak Sirer. This repository holds the code that plays it.
 
-The code in this repository simulates gameplay to playtest and help optimize the design parameters of the game.
+There are two separate code bases here. They share no code.
 
-It also includes a simple video game prototype of it, implemented in pygame.
-This interactive game allows
+| Folder | What it is | Status |
+|---|---|---|
+| [`sim/`](sim/) | The JavaScript simulator: game engine, five computer players, table training, balance tests, and the play seat behind the web page "Play Politics of Survival". Plain Node.js, no dependencies. | **Current.** All new work goes here. |
+| [`python-legacy/`](python-legacy/) | The first simulator and the pygame prototype, in Python. | **Abandoned in December 2026.** It plays an older version of the rules and deck. Kept for reference only. |
+| [`documents/`](documents/) | PDFs of the rulebook, the card designs and the sell sheet as they were when they were added. They may be behind the current game. | Reference |
 
-- Two players playing against each other by passing the device
-- One player playing against an AI with a chosen strategy
-- Watching two AIs with chosen strategies play against each other
+Start with [`sim/README.md`](sim/README.md).
+
+```
+cd sim
+node test.js       # rule checks, should print "all tests pass"
+node match.js 20000 params_11111.json 1,1,1,1,1 aggressive-balanced
+```
