@@ -37,6 +37,7 @@ The simulator lived in the Project files of the claude.ai Project "Politics of S
 | `bot_test.js` | Compares variants of a bot on the same deals. A bot can be given as JSON. |
 | `stance.js` | How often Aggressive plays for influence only, by round, and the Military each side deploys. |
 | `sab_test.js` | Three ways of handling Sabotage on the same deals: got rid of early, kept and never deployed, kept for the last round. |
+| `dump_test.js` | Four rules for throwing Sabotage away with Purge or Research, against never throwing it away. |
 | `r1_obs.js`, `r1_test.js` | The round-1 Military study of Dec 8, 2026 (see `notes/military-opening.md`). |
 | `play.js`, `playtest.js`, `buildpage.js`, `PLAY.md` | A person's seat against a bot, its checks, and the builder of the play page's files. |
 | `notes/` | Write-ups of single studies. |
@@ -142,6 +143,7 @@ The trained hold values come from a formula, not from win rates, and they got th
      - Holding it without ever deploying it is the same as getting rid of it early (−0.1 ± 0.2). The gain comes from the last-round play, not from avoiding the early one.
      - The keeper deploys it in the last round in 18% of games (36% of the games in which it holds it). In those deals it wins 21.3% with the play and 16.2% with the card held back (+5.1 ± 0.5). The rival falls from 75.6% to 60.1% and the launch from 92.7% to 82.9%. Of the 15.5 points the rival loses, 5 go to the keeper and 10 become failed launches.
      - It goes on a module the rival leads in 88% of plays. That module was ready in 69% of plays, and ends not ready in 52%.
+     - **Throwing it away with Purge or Research is as good for the keeper as keeping it** (`dump_test.js`, 30,000 deals, against the rule, which never throws it away). Discarding it whenever possible: 0.0 ± 0.2 over all deals, −0.1 ± 0.6 in the 31% of games where a discard happens. Discarding only in rounds 1 to 4: +0.2 ± 0.2. Discarding unless it is round 5 and the keeper leads fewer modules: +0.1 ± 0.2. Discarding unless it is round 5 and the keeper is more than 2 influence short of level: 0.0 ± 0.2. In the games with a discard the launch rate is 2.2 to 2.6 points higher and the rival wins 1.6 to 2.5 points more. So the two bad uses are deploying it early and holding it without ever deploying it (each about a point below keeping it); keeping it and discarding it are level.
    - The single-card timing scan of the same morning (in the Project's README) had Relocation at +3.3. It understated the gain, because there the saved card was still thrown away by its holder's own Purge and Research.
 3. **Aggressive deploys every Military it holds in every round but the last** (`milNow`). It still chooses the modules. This rule is Aggressive's alone.
 
@@ -235,3 +237,4 @@ Not rerun with the current bots: the other eleven pairings (Hostile, Cheater, Ra
 - Dec 8, 2026 (evening): round-1 Military study (`r1_obs.js`, `r1_test.js`, `notes/military-opening.md`). `engine.js` gained the test hooks.
 - Dec 8, 2026 (night): timing rules for every planning bot (Military opening, late cards). Competitive replaced by Aggressive. Bots can be given to `Game` as objects. `Game.close` and `Game.caresNow` added; `play.js` uses `caresNow`. Tables retrained for both decks. `test.js` gained checks for the new rules; `playtest.js` passed with 30 seeds per pairing (600 scripted games identical to the engine, 150 random-person games); the play page was rebuilt, played through in a headless browser (40 games, phone and desktop width, both decks, both languages, every rival, no script error) and published. The simulator was moved into this repository beside the abandoned Python code (`python-legacy/`).
 - Dec 8, 2026 (late night): `sab_test.js` added. It corrected a wrong reading in this file: keeping Sabotage for the last round is worth +1.0 ± 0.2 to its keeper (+5.1 in the deals where it is deployed then), not nothing.
+- Dec 9, 2026: `dump_test.js` added (throwing Sabotage away with Purge or Research is level with keeping it). No change to the bots.
